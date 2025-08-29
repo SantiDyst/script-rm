@@ -26,6 +26,7 @@ def extract_articles(text):
     matches = re.findall(pattern, text, re.IGNORECASE)
 
     for titulo, contenido in matches:
+        
         articles.append({
             "Titulo": titulo.strip(),
             "Contenido": contenido.strip()
@@ -40,12 +41,13 @@ def save_to_json(articles, output_file="articulos.json"):
         json.dump(articles, f, ensure_ascii=False, indent=2)
     print(f"✅ JSON guardado en: {output_file}")
 
+
 # -------------------------------
 # 4) Programa principal
 # -------------------------------
 if __name__ == "__main__":
     # Ruta absoluta (ajustala si tu archivo está en otro lado)
-    pdf_file = r"C:\Users\Usuario\Desktop\pdfpython\Anexo II.pdf"
+    pdf_file = r"C:\Users\Atencion online 2\Desktop\script-rm\Anexo II.pdf"
 
     if not os.path.exists(pdf_file):
         print(f"❌ No se encontró el archivo: {pdf_file}")
